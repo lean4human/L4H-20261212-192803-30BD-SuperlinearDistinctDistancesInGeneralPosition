@@ -31,8 +31,8 @@
         "locator": "Annali di Matematica Pura ed Applicata 103 (1975), p. 101, Section 1, equation (9).",
         "path": "README.md",
         "prior_credit": "Paul Erdős posed the question. Endre Szemerédi observed a linear lower bound. Paul Erdős, Dean Hickerson and János Pach gave a polynomial upper bound, improved by Paul Erdős, Zoltán Füredi, János Pach and Imre Z. Ruzsa.",
-        "revision": "a78e5ee953c352d4a9e25e746f10991104bd5e63",
-        "sha256": "fcbe503de70ff2ab6759fcdd649fa938c96ae290223a1b90530f752e5f381ac7"
+        "revision": "e654886588824e4a4ea56ab9a0c65e2ee1aaef9f",
+        "sha256": "50e7c210c2ee269b707f91ce0df3acbadd0d043b1e9bc387603dbe751fe36004"
       },
       "state": "preparing",
       "target_digest": "0c28cd7c8e071c962e9693c640e5971e617e244a35f3f707c418ad67c5bb6fb4"
