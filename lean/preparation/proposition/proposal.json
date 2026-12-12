@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$P$ is a finite subset of the Euclidean plane $\\mathbb{R}^2$.",
+      "id": "finite-planar-set",
+      "lean_fragment": "let Plane := EuclideanSpace ℝ (Fin 2)\nlet distanceCount : Finset Plane → ℕ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a point set $P$, let $D(P)$ be the number of distinct Euclidean distances between pairs of distinct points of $P$.",
+      "id": "distinct-distances",
+      "lean_fragment": "let distanceCount : Finset Plane → ℕ := fun P =>\n  ({r : ℝ | ∃ x ∈ P, ∃ y ∈ P, x ≠ y ∧ dist x y = r} : Set ℝ).ncard",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "No three of its points lie on a line",
+      "id": "no-three-collinear",
+      "lean_fragment": "    (∀ T : Finset Plane, T ⊆ P → T.card = 3 → ¬ Collinear ℝ (↑T : Set Plane)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "no four of its points lie on a circle.",
+      "id": "no-four-cocircular",
+      "lean_fragment": "    (∀ T : Finset Plane, T ⊆ P → T.card = 4 →\n      ¬ (∃ c : Plane, ∃ r : ℝ, ∀ x ∈ T, dist x c = r)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $h(n)$ be the minimum of $D(P)$ over all $n$-point sets satisfying the assumptions. Does $h(n)/n\\to\\infty$ as $n\\to\\infty$? Equivalently, for every $C>0$, is there an $N$ such that every such $P$ with $|P|\\ge N$ satisfies $D(P)\\ge C|P|$?",
+      "id": "superlinear-minimum",
+      "lean_fragment": "∀ C : ℝ, 0 < C →\n  ∃ N : ℕ, ∀ P : Finset Plane, N ≤ P.card →\n    (∀ T : Finset Plane, T ⊆ P → T.card = 3 → ¬ Collinear ℝ (↑T : Set Plane)) →\n    (∀ T : Finset Plane, T ⊆ P → T.card = 4 →\n      ¬ (∃ c : Plane, ∃ r : ℝ, ∀ x ∈ T, dist x c = r)) →\n    C * (P.card : ℝ) ≤ (distanceCount P : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-e654886588824e4a4ea56ab9a0c65e2ee1aaef9f",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement specifies both geometric restrictions and counts each distinct Euclidean distance once. It asks for a single size threshold for each positive multiplier that works for every eligible configuration.",
+      "credit": "Paul Erdős posed the question. Endre Szemerédi observed a linear lower bound. Paul Erdős, Dean Hickerson and János Pach gave a polynomial upper bound. Paul Erdős, Zoltán Füredi, János Pach and Imre Z. Ruzsa improved that upper bound.",
+      "motivation": "The two restrictions rule out familiar configurations with many repeated distances, including regular polygons with at least four vertices. The question asks whether the smallest possible number of distinct distances grows faster than the number of points.",
+      "statement": "For a point set $P$, let $D(P)$ be the number of distinct Euclidean distances between pairs of distinct points of $P$. Let $h(n)$ be the minimum of $D(P)$ over all $n$-point sets satisfying the assumptions. Does $h(n)/n\\to\\infty$ as $n\\to\\infty$? Equivalently, for every $C>0$, is there an $N$ such that every such $P$ with $|P|\\ge N$ satisfies $D(P)\\ge C|P|$?",
+      "title": "Must distinct distances in general position grow superlinearly?"
+    },
+    "zh": {
+      "contribution": "Lean 陈述明确两项几何限制，并将每种欧氏距离计一次。每给定一个正倍数，就要求同一个点数门槛适用于所有符合条件的点集。",
+      "credit": "保罗·埃尔德什提出问题。恩德雷·塞迈雷迪指出线性下界。保罗·埃尔德什、迪恩·希克森和亚诺什·帕赫给出多项式上界。保罗·埃尔德什、佐尔坦·菲赖迪、亚诺什·帕赫和伊姆雷·鲁扎改进了上界。",
+      "motivation": "这两个条件排除了不少距离重复的常见构型，例如至少有四个顶点的正多边形。原题问不同距离数的最小值是否比点数增长得更快。",
+      "statement": "对点集 $P$，记 $D(P)$ 为 $P$ 中互异两点之间的不同欧氏距离的种数。令 $h(n)$ 为满足下列假设的所有 $n$ 点集的 $D(P)$ 的最小值。当 $n\\to\\infty$ 时，是否有 $h(n)/n\\to\\infty$？等价地，对每个 $C>0$，是否存在 $N$，使得每个满足假设且 $|P|\\ge N$ 的点集 $P$ 都满足 $D(P)\\ge C|P|$？",
+      "title": "一般位置平面点集的不同距离数是否必超线性增长？"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-192803-30BD-SuperlinearDistinctDistancesInGeneralPosition",
+  "review_scope": {
+    "boundary_cases": "点数未达到三或四时，相应子集条件自动成立。渐近门槛可以取正，因而零点的情形不影响归一化后的极限。",
+    "correspondence": {
+      "conclusion": "对每个正实常数，点数达到某个统一门槛后，每个合格点集的不同距离数都至少为点数的该常数倍。",
+      "correspondence": "固定大小时，所有合格点集满足下界等价于该大小的最小距离数满足下界。点数为正时，按点数归一化即得到极限要求。",
+      "definitions": "冻结稿取互异点对产生的欧氏距离值，再在同样大小的合格点集之间取距离数最小值。",
+      "hypotheses": "点集是二维实欧氏空间中的有限集。每个三元素子集不共线，每个四元素子集不共圆。",
+      "reviewer": "site-review-JJiaozzI_4QlM6Zr2PRrlJtDMlFAN_x2YXz89iR0QDo",
+      "scope": "审核对应 1975 年第 101 页式（9）的超线性问题。原文下一段另问禁止等腰三角形的情形。",
+      "source_statement": "Erdős 在 1975 年论文第 101 页先排除三点共线和四点共圆，再在式（9）问不同距离数与点数之比是否趋向无穷。1987 年第 167 页式（2）明确针对所有合格点集的极值。"
+    },
+    "dependencies": "冻结 Lean 目标依赖 Mathlib 的欧氏度量、实仿射共线和基数定义。源文献与固定上游用于核对陈述，Lean 校验由服务端执行。",
+    "domains": "点属于二维实欧氏空间，点集和待检查的子集均为有限集。点数、距离数和门槛为自然数，距离值和下界倍数为实数。",
+    "nonvacuity": "逐点添加时，可以避开已有点、由旧点对确定的有限条直线以及由旧点三元组确定的有限个圆。它们的并集无法覆盖平面，所以每个有限大小都有合格点集。",
+    "preparer": "site-publication-e654886588824e4a4ea56ab9a0c65e2ee1aaef9f",
+    "reviewer": "site-review-JJiaozzI_4QlM6Zr2PRrlJtDMlFAN_x2YXz89iR0QDo",
+    "source_sha256": "50e7c210c2ee269b707f91ce0df3acbadd0d043b1e9bc387603dbe751fe36004",
+    "target_digest": "0c28cd7c8e071c962e9693c640e5971e617e244a35f3f707c418ad67c5bb6fb4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős"
+    ],
+    "locator": "Annali di Matematica Pura ed Applicata 103 (1975), p. 101, Section 1, equation (9).",
+    "path": "README.md",
+    "prior_credit": "Paul Erdős posed the question. Endre Szemerédi observed a linear lower bound. Paul Erdős, Dean Hickerson and János Pach gave a polynomial upper bound, improved by Paul Erdős, Zoltán Füredi, János Pach and Imre Z. Ruzsa.",
+    "revision": "e654886588824e4a4ea56ab9a0c65e2ee1aaef9f",
+    "sha256": "50e7c210c2ee269b707f91ce0df3acbadd0d043b1e9bc387603dbe751fe36004"
+  },
+  "source_digest": "50e7c210c2ee269b707f91ce0df3acbadd0d043b1e9bc387603dbe751fe36004",
+  "sources": {
+    "README.md": {
+      "sha256": "50e7c210c2ee269b707f91ce0df3acbadd0d043b1e9bc387603dbe751fe36004"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet Plane := EuclideanSpace ℝ (Fin 2)\nlet distanceCount : Finset Plane → ℕ := fun P =>\n  ({r : ℝ | ∃ x ∈ P, ∃ y ∈ P, x ≠ y ∧ dist x y = r} : Set ℝ).ncard\n∀ C : ℝ, 0 < C →\n  ∃ N : ℕ, ∀ P : Finset Plane, N ≤ P.card →\n    (∀ T : Finset Plane, T ⊆ P → T.card = 3 → ¬ Collinear ℝ (↑T : Set Plane)) →\n    (∀ T : Finset Plane, T ⊆ P → T.card = 4 →\n      ¬ (∃ c : Plane, ∃ r : ℝ, ∀ x ∈ T, dist x c = r)) →\n    C * (P.card : ℝ) ≤ (distanceCount P : ℝ)\n)\n",
+    "state": "preparing",
+    "target_digest": "0c28cd7c8e071c962e9693c640e5971e617e244a35f3f707c418ad67c5bb6fb4"
+  },
+  "target_id": "proposition"
+}

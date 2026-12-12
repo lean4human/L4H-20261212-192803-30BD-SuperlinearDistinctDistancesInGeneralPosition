@@ -24,6 +24,30 @@
           "value": "该命题明确要求对所有符合条件的平面点集给出一致的增长下界，并固定两项一般位置条件和不同距离的计数方式。"
         }
       },
+      "review": {
+        "boundary_cases": "点数未达到三或四时，相应子集条件自动成立。渐近门槛可以取正，因而零点的情形不影响归一化后的极限。",
+        "correspondence": {
+          "conclusion": "对每个正实常数，点数达到某个统一门槛后，每个合格点集的不同距离数都至少为点数的该常数倍。",
+          "correspondence": "固定大小时，所有合格点集满足下界等价于该大小的最小距离数满足下界。点数为正时，按点数归一化即得到极限要求。",
+          "definitions": "冻结稿取互异点对产生的欧氏距离值，再在同样大小的合格点集之间取距离数最小值。",
+          "hypotheses": "点集是二维实欧氏空间中的有限集。每个三元素子集不共线，每个四元素子集不共圆。",
+          "reviewer": "site-review-JJiaozzI_4QlM6Zr2PRrlJtDMlFAN_x2YXz89iR0QDo",
+          "scope": "审核对应 1975 年第 101 页式（9）的超线性问题。原文下一段另问禁止等腰三角形的情形。",
+          "source_statement": "Erdős 在 1975 年论文第 101 页先排除三点共线和四点共圆，再在式（9）问不同距离数与点数之比是否趋向无穷。1987 年第 167 页式（2）明确针对所有合格点集的极值。"
+        },
+        "dependencies": "冻结 Lean 目标依赖 Mathlib 的欧氏度量、实仿射共线和基数定义。源文献与固定上游用于核对陈述，Lean 校验由服务端执行。",
+        "domains": "点属于二维实欧氏空间，点集和待检查的子集均为有限集。点数、距离数和门槛为自然数，距离值和下界倍数为实数。",
+        "evidence": {
+          "audit_sha256": "345f3677198e2c0f9982449aa35f0665266ca24f6a41a7561035f4faddef3641",
+          "owner_pull_request": 1,
+          "proposal_sha256": "46e5b508446be5e1b00550be1d3bcc87728b62aa9f690322d3952ffad92b1812"
+        },
+        "nonvacuity": "逐点添加时，可以避开已有点、由旧点对确定的有限条直线以及由旧点三元组确定的有限个圆。它们的并集无法覆盖平面，所以每个有限大小都有合格点集。",
+        "preparer": "site-publication-e654886588824e4a4ea56ab9a0c65e2ee1aaef9f",
+        "reviewer": "site-review-JJiaozzI_4QlM6Zr2PRrlJtDMlFAN_x2YXz89iR0QDo",
+        "source_sha256": "50e7c210c2ee269b707f91ce0df3acbadd0d043b1e9bc387603dbe751fe36004",
+        "target_digest": "0c28cd7c8e071c962e9693c640e5971e617e244a35f3f707c418ad67c5bb6fb4"
+      },
       "source": {
         "authors": [
           "Paul Erdős"
@@ -34,7 +58,7 @@
         "revision": "e654886588824e4a4ea56ab9a0c65e2ee1aaef9f",
         "sha256": "50e7c210c2ee269b707f91ce0df3acbadd0d043b1e9bc387603dbe751fe36004"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0c28cd7c8e071c962e9693c640e5971e617e244a35f3f707c418ad67c5bb6fb4"
     }
   }
