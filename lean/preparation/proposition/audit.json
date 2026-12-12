@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "空集和单点集属于这个类型。取正门槛即可从渐近论证中排除空集。",
+      "clause": "finite-planar-set",
+      "conclusion": "每个达到门槛且符合假设的点集都须满足距离数下界。",
+      "definitions": "平面是二维实欧氏空间。有限集的基数等于其中互异点的个数。",
+      "dependencies": "目标使用 Mathlib 的二维欧氏空间和有限集基数。固定上游使用同一欧氏空间。",
+      "hypotheses": "点集须同时满足无三点共线和无四点共圆。",
+      "nonvacuity": "平面上可以构造任意有限大小且同时满足两项假设的点集。",
+      "quantifiers": "目标对所有达到指定大小的有限平面点集量化。",
+      "scope_and_credit": "这与 Erdős 在 1975 年论文第 99 页开头给出的互异欧氏点定义及第 101 页式（9）的二维情形一致。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零点或一点时没有互异点对，距离数为零。任意互异点对的距离为正。",
+      "clause": "distinct-distances",
+      "conclusion": "交换点对顺序得到同一个距离值。不同点对得到同一个距离值时也只计一次。",
+      "definitions": "距离值集合是有限互异点对在欧氏距离函数下的像。目标取该集合的基数。",
+      "dependencies": "固定上游先取有限集中的互异有序点对，再取距离函数的像。冻结目标的集合恰含相同距离值。",
+      "hypotheses": "两个点都必须属于同一个有限点集，并且彼此不同。",
+      "nonvacuity": "任意含至少两个点的点集都有至少一个距离值。",
+      "quantifiers": "一个实数属于距离值集合，当且仅当集合中存在一对互异点，其欧氏距离等于该实数。",
+      "scope_and_credit": "Erdős 在 1975 年论文第 99 页定义不同距离数，式（9）使用它的二维情形。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不足三点时这一条件自动成立。正方形的四个顶点满足这一条件。",
+      "clause": "no-three-collinear",
+      "conclusion": "只要原点集中出现一个共线三元组，原点集就不满足下界所需的假设。",
+      "definitions": "三元素子集恰含三个互异点。实仿射空间中的共线谓词表示这些点同在一条直线上。",
+      "dependencies": "冻结目标使用 Mathlib 的实仿射共线谓词。固定上游对每一组互异三点取同一谓词的否定。",
+      "hypotheses": "三元素子集必须包含在原点集内，其共线谓词为假。",
+      "nonvacuity": "非退化三角形的顶点满足这一条件。三个互异共线点违反这一条件。",
+      "quantifiers": "限制对原点集的每一个三元素子集成立。",
+      "scope_and_credit": "1975 年论文第 101 页式（9）前的原句明确排除三点共线。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "不足四点时这一条件自动成立。负数无法作为距离，零距离会使四点全等于圆心，因此共同半径必为正。",
+      "clause": "no-four-cocircular",
+      "conclusion": "只要原点集中出现一个共圆四元组，原点集就不满足下界所需的假设。",
+      "definitions": "四个互异点与一个平面点等距，当且仅当这四个点同在一个以该点为圆心的圆上。",
+      "dependencies": "冻结目标用欧氏距离表示圆。固定上游对每个四元素子集否定共球谓词，平面中的球面就是圆。",
+      "hypotheses": "四元素子集必须包含在原点集内。目标排除它的所有点同时到某个圆心等距的情形。",
+      "nonvacuity": "正方形的四个顶点共圆。给定三个不共线的点，避开它们的外接圆即可选到与这三点不共圆的第四点。",
+      "quantifiers": "限制对每一个四元素子集成立。其内层同时排除任何可作圆心的平面点和任何共同半径。",
+      "scope_and_credit": "1975 年论文第 101 页式（9）前的原句明确排除四点共圆。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "门槛可提高到至少一点，因而除以点数时分母为正。若对每个正实常数都有非严格下界，选取一个更大的常数即可得到所需的严格下界。",
+      "clause": "superlinear-minimum",
+      "conclusion": "所有足够大的合格点集的距离数至少是其点数的任意指定正实倍数，当且仅当最小距离数与点数的比值趋向正无穷。",
+      "definitions": "每个大小的极值是该大小的合格点集所能取得的最小距离数。这个最小值也是所有这类点集共同保证的最大整数下界。",
+      "dependencies": "固定上游对同一最小距离数除以点数后取极限。冻结目标展开了这个实数极限的门槛条件。",
+      "hypotheses": "下界适用于基数达到门槛且同时满足无三点共线和无四点共圆的有限平面点集。",
+      "nonvacuity": "任意自然数大小都有合格点集。所有可取的距离数构成非空的自然数集合，因此最小值可以取到。",
+      "quantifiers": "每个正实常数都可选自己的自然数门槛。同一个门槛管辖所有达到该大小的合格点集。",
+      "scope_and_credit": "1975 年式（9）提出超线性问题。1982 年补记明确最优下界，1987 年式（2）将该最优下界用于同一极限问题。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "46e5b508446be5e1b00550be1d3bcc87728b62aa9f690322d3952ffad92b1812",
+  "repository": "lean4human/L4H-20261212-192803-30BD-SuperlinearDistinctDistancesInGeneralPosition",
+  "reviewer_operation": "site-review-JJiaozzI_4QlM6Zr2PRrlJtDMlFAN_x2YXz89iR0QDo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "1975 年论文第 101 页式（9）前写道 “Assume that no three xᵢ are on a line and no four on a circle.” 式（9）问不同距离数除以点数的极限是否为正无穷。第 99 页把不同距离数定义在互异的欧氏点上。1982 年补记和 1987 年第 167 页将同一对假设下的共同下界取到最大，1993 年《再论格点》第 192 页式（3）直接写成同尺寸点集的最小值，1994 年第 269 页也给出同样的两项假设。冻结目标逐条表达了这些条件。每个有限大小都有合格点集，且最小距离数取到。若最小距离数除以点数趋向正无穷，则对每个正倍数都存在一个门槛，使所有合格点集满足下界。反过来，把同一下界用于取到最小值的点集，就得到比值趋向正无穷。若冻结命题被否证，则存在一个正倍数和任意大的合格点集，其距离数小于点数的该倍数。这也否证原题的极限断言。",
+  "source_digest": "50e7c210c2ee269b707f91ce0df3acbadd0d043b1e9bc387603dbe751fe36004",
+  "target_id": "proposition"
+}
